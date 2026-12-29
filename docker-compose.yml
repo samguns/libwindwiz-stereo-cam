@@ -1,0 +1,20 @@
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    image: windwiz-cam:dev
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    stdin_open: true
+    tty: true
+
+  prod:
+    build:
+      context: .
+      target: prod
+    image: windwiz-cam:prod
+    # Pass through V4L2/USB camera nodes on hardware hosts when needed:
+    # devices:
+    #   - /dev/video2:/dev/video2
